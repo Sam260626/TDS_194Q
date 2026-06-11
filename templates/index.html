@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TDS 194Q Reconciliation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+
+<!-- Animated mesh background -->
+<div class="bg-mesh">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+</div>
+
+<!-- ── HERO HEADER ── -->
+<header class="hero" id="hero">
+  <div class="hero-inner">
+    <div class="logo-mark">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+        <rect x="3" y="5"  width="18" height="2" rx="1" fill="white"/>
+        <rect x="3" y="11" width="12" height="2" rx="1" fill="white" opacity="0.8"/>
+        <rect x="3" y="17" width="18" height="2" rx="1" fill="white"/>
+        <circle cx="19" cy="17" r="4" fill="#22c55e" stroke="white" stroke-width="1.5"/>
+        <path d="M17 17l1.5 1.5L21 15" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="hero-text">
+      <h1 class="hero-title">TDS 194Q Reconciliation</h1>
+      <p class="hero-sub">Purchase Register &nbsp;·&nbsp; Books TDS Ledger &nbsp;·&nbsp; 26Q Deduction Register</p>
+    </div>
+    <div class="hero-badge">FY 2025-26</div>
+  </div>
+</header>
+
+<!-- ── MAIN CONTENT ── -->
+<main class="container">
+
+  <!-- Upload Section -->
+  <section class="upload-section" id="uploadSection">
+    <div class="section-label">
+      <span class="step-dot">01</span>
+      <span>Upload Your Files</span>
+    </div>
+
+    <form id="uploadForm" enctype="multipart/form-data">
+      <div class="upload-grid">
+
+        <!-- Card 1: Purchase Register -->
+        <div class="upload-card" id="card-purchase" data-file="purchase_files">
+          <div class="card-icon-wrap">
+            <div class="card-icon" style="--c:#3b82f6">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/>
+              </svg>
+            </div>
+          </div>
+          <div class="card-title">Purchase Register(s)</div>
+          <div class="card-desc">Upload one or more purchase ledgers</div>
+          <div class="drop-zone" id="dz-purchase">
+            <input type="file" name="purchase_files" id="purchase_files" accept=".xlsx,.xls" multiple hidden/>
+            <div class="dz-content">
+              <div class="dz-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17,8 12,3 7,8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </div>
+              <div class="dz-text">Drop .xlsx here or <span class="dz-browse">browse</span></div>
+              <div class="dz-filename" id="fn-purchase"></div>
+            </div>
+          </div>
+          <div class="card-check" id="check-purchase">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20,6 9,17 4,12"/></svg>
+          </div>
+        </div>
+
+        <!-- Card 2: Books TDS Ledger -->
+        <div class="upload-card" id="card-books" data-file="books_files">
+          <div class="card-icon-wrap">
+            <div class="card-icon" style="--c:#8b5cf6">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="card-title">TDS Ledger(s)</div>
+          <div class="card-desc">Upload one or more 194Q TDS ledgers</div>
+          <div class="drop-zone" id="dz-books">
+            <input type="file" name="books_files" id="books_files" accept=".xlsx,.xls" multiple hidden/>
+            <div class="dz-content">
+              <div class="dz-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17,8 12,3 7,8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </div>
+              <div class="dz-text">Drop .xlsx here or <span class="dz-browse">browse</span></div>
+              <div class="dz-filename" id="fn-books"></div>
+            </div>
+          </div>
+          <div class="card-check" id="check-books">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20,6 9,17 4,12"/></svg>
+          </div>
+        </div>
+
+        <!-- Card 3: Deduction Register -->
+        <div class="upload-card" id="card-tds" data-file="tds_file">
+          <div class="card-icon-wrap">
+            <div class="card-icon" style="--c:#f59e0b">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M9 14l-4-4 4-4"/><path d="M5 10h11a4 4 0 010 8h-1"/><rect x="9" y="2" width="6" height="4" rx="1"/>
+              </svg>
+            </div>
+          </div>
+          <div class="card-title">Deduction Register</div>
+          <div class="card-desc">26Q quarterly TDS return data</div>
+          <div class="drop-zone" id="dz-tds">
+            <input type="file" name="tds_file" id="tds_file" accept=".xlsx,.xls" hidden/>
+            <div class="dz-content">
+              <div class="dz-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17,8 12,3 7,8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </div>
+              <div class="dz-text">Drop .xlsx here or <span class="dz-browse">browse</span></div>
+              <div class="dz-filename" id="fn-tds"></div>
+            </div>
+          </div>
+          <div class="card-check" id="check-tds">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20,6 9,17 4,12"/></svg>
+          </div>
+        </div>
+
+      </div><!-- /upload-grid -->
+
+      <div class="run-row">
+        <button type="submit" class="btn-run" id="btnRun" disabled>
+          <span class="btn-run-inner">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16"/></svg>
+            Run Reconciliation
+          </span>
+          <span class="btn-run-loader" hidden>
+            <span class="spinner"></span> Processing…
+          </span>
+        </button>
+        <p class="run-hint">All 3 files required to proceed</p>
+      </div>
+    </form>
+
+    <!-- How-to info -->
+    <details class="howto">
+      <summary>ℹ️ What each file should contain</summary>
+      <div class="howto-body">
+        <div class="howto-col">
+          <strong>1. Purchase Register</strong>
+          <p>Transaction-level purchases (GST exclusive). Required: Party/Vendor name, Amount/Taxable value. Optional: PAN, Date.</p>
+        </div>
+        <div class="howto-col">
+          <strong>2. Books TDS Ledger (194Q)</strong>
+          <p>TDS amounts already booked. Required: Party name, TDS column (name should include "194Q" or "TDS"). Optional: PAN.</p>
+        </div>
+        <div class="howto-col">
+          <strong>3. Deduction Register (26Q)</strong>
+          <p>From quarterly TDS return filing. Required: Party name, PAN, TDS Amount. Non-194Q rows are auto-excluded.</p>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ── PROCESSING OVERLAY ── -->
+  <div class="processing-overlay" id="processingOverlay" hidden>
+    <div class="proc-card">
+      <div class="proc-anim">
+        <div class="proc-ring ring-1"></div>
+        <div class="proc-ring ring-2"></div>
+        <div class="proc-ring ring-3"></div>
+        <div class="proc-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M3 3l18 18"/><path d="M3 3h7v7"/><path d="M21 21h-7v-7"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+      </div>
+      <h3 class="proc-title">Reconciling Data</h3>
+      <div class="proc-steps">
+        <div class="proc-step active" id="ps1">📥 Reading files</div>
+        <div class="proc-step" id="ps2">🔗 Harmonising keys</div>
+        <div class="proc-step" id="ps3">🧮 Computing 194Q</div>
+        <div class="proc-step" id="ps4">✅ Building report</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ERROR BANNER ── -->
+  <div class="error-banner" id="errorBanner" hidden>
+    <div class="error-icon">⚠️</div>
+    <div class="error-body">
+      <strong id="errorMsg"></strong>
+      <details><summary>Full trace</summary><pre id="errorTrace"></pre></details>
+    </div>
+    <button class="error-close" onclick="document.getElementById('errorBanner').hidden=true">✕</button>
+  </div>
+
+  <!-- ── RESULTS SECTION ── -->
+  <section class="results-section" id="resultsSection" hidden>
+
+    <!-- Step label -->
+    <div class="section-label">
+      <span class="step-dot">02</span>
+      <span>Reconciliation Results</span>
+    </div>
+
+    <!-- Alert banner -->
+    <div class="alert-row" id="alertRow"></div>
+
+    <!-- Metrics bar -->
+    <div class="metrics-bar" id="metricsBar">
+      <div class="metric-card">
+        <div class="metric-label">Total Purchases</div>
+        <div class="metric-value" id="m-purchase">–</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">TDS Required (194Q)</div>
+        <div class="metric-value" id="m-required">–</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">TDS in Books</div>
+        <div class="metric-value" id="m-books">–</div>
+        <div class="metric-delta" id="d-books">–</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">TDS per 26Q</div>
+        <div class="metric-value" id="m-26q">–</div>
+        <div class="metric-delta" id="d-26q">–</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Parties Liable</div>
+        <div class="metric-value" id="m-parties">–</div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs-wrap">
+      <div class="tabs-bar" role="tablist">
+        <button class="tab-btn active" data-tab="tab1" role="tab">📘 Purchase Summary</button>
+        <button class="tab-btn" data-tab="tab2" role="tab">🧮 194Q Computation</button>
+        <button class="tab-btn" data-tab="tab3" role="tab">📒 Books vs Required</button>
+        <button class="tab-btn" data-tab="tab4" role="tab">🧾 26Q vs Required</button>
+        <button class="tab-btn" data-tab="tab5" role="tab">🚨 Final Reconciliation</button>
+      </div>
+
+      <div class="tab-panels">
+        <div class="tab-panel active" id="tab1">
+          <p class="tab-info">All purchase transactions grouped by party/PAN. Credit notes are netted within the same party.</p>
+          <div class="table-wrap" id="table-tab1"></div>
+        </div>
+        <div class="tab-panel" id="tab2">
+          <p class="tab-info">Only parties whose aggregate purchases exceed ₹50 lakh (threshold u/s 194Q). TDS = 0.1% of amount above ₹50 lakh.</p>
+          <div class="table-wrap" id="table-tab2"></div>
+        </div>
+        <div class="tab-panel" id="tab3">
+          <p class="tab-info"><strong>Difference</strong> = TDS in Books − TDS Required. Negative = under-deducted.</p>
+          <div class="table-wrap" id="table-tab3"></div>
+        </div>
+        <div class="tab-panel" id="tab4">
+          <p class="tab-info"><strong>Difference</strong> = TDS per 26Q − TDS Required. Gross amount from deduction register shown for cross-check.</p>
+          <div class="table-wrap" id="table-tab4"></div>
+        </div>
+        <div class="tab-panel" id="tab5">
+          <p class="tab-info">Full three-way reconciliation. Parties with no purchase data but TDS in Books/26Q are also listed.</p>
+          <div class="table-wrap" id="table-tab5"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Quality -->
+    <details class="dq-details">
+      <summary>🔍 Data Quality &amp; Matching Notes</summary>
+      <div class="dq-grid">
+        <div>
+          <h4>Parties matched by NAME only (no PAN)</h4>
+          <div class="table-wrap" id="dq-nameonly"></div>
+        </div>
+        <div>
+          <h4>Parties in 26Q with no Purchase Register entry</h4>
+          <div class="table-wrap" id="dq-nopurchase"></div>
+        </div>
+      </div>
+    </details>
+
+    <!-- Download -->
+    <div class="download-row">
+      <a class="btn-download" id="btnDownload" href="#" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download Formatted Excel
+      </a>
+      <button class="btn-reset" id="btnReset">↩ Process Another</button>
+    </div>
+
+  </section>
+
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
